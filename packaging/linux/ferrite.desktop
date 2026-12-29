@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ferrite
+Comment=Minecraft: Java Edition 26.3, rewritten in Rust
+Exec=ferrite-client
+Icon=ferrite
+Terminal=false
+Categories=Game;
+StartupWMClass=ferrite
+NoDisplay=true

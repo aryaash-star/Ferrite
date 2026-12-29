@@ -1,0 +1,90 @@
+[package]
+name = "ferrite-client-render"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The client's world data, rendering and screens: chunks, meshing, light, streaming, the renderer, the HUD, menus and settings; no gameplay"
+
+[dependencies]
+# The settings stores of the crates above the engine (docs/layers.md, "Platform registries").
+ferrite-hooks = { path = "../ferrite-hooks" }
+ferrite-cosmetics = { path = "../ferrite-cosmetics" }
+# The GUI atlas's pixels, kept compressed once uploaded (hud.rs `pack_pixels`).
+lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
+ferrite-assets = { path = "../ferrite-assets" }
+ferrite-client-core = { path = "../ferrite-client-core" }
+ferrite-client-input = { path = "../ferrite-client-input" }
+ferrite-command = { path = "../ferrite-command" }
+ferrite-core = { path = "../ferrite-core" }
+ferrite-hdr = { path = "../ferrite-hdr" }
+ferrite-items = { path = "../ferrite-items" }
+# The narrator option's status and whether the narrator is there (Options.narrator).
+ferrite-narrator = { path = "../ferrite-narrator" }
+# OptiFine-format pack files: random entity textures (hud.rs), connected textures
+# (connected.rs) and custom item texture rules (cit.rs).
+ferrite-optifine = { path = "../ferrite-optifine" }
+ferrite-polytone = { path = "../ferrite-polytone" }
+ferrite-protocol = { path = "../ferrite-protocol" }
+ferrite-shader-api = { path = "../ferrite-shader-api" }
+ferrite-shaders = { path = "../ferrite-shaders" }
+ferrite-system = { path = "../ferrite-system" }
+ferrite-threads = { path = "../ferrite-threads" }
+ferrite-world = { path = "../ferrite-world" }
+ab_glyph = "0.2.32"
+base64 = "0.22"
+bytemuck = { version = "1.24", features = ["derive"] }
+# Sound (ALSA on Linux); the `audio` feature.
+cpal = { version = "0.16", optional = true }
+chrono = { version = "0.4.42", default-features = false, features = ["clock", "std"] }
+flate2 = { version = "1.1.10", default-features = false, features = ["zlib-rs", "runtime_detection"] }
+glam = "0.30"
+log = "0.4"
+miniz_oxide = "0.8"
+naga = { version = "30.0.1", features = ["wgsl-in", "glsl-in", "hlsl-out"] }
+half = "2"
+png = "0.18"
+# Project icons served by Modrinth are often WebP or JPEG rather than PNG, and
+# the pack browser showed nothing for those. Both are small pure-Rust decoders.
+image-webp = { version = "0.2", default-features = false }
+zune-jpeg = { version = "0.4", default-features = false, features = ["std"] }
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.151", features = ["raw_value"] }
+sha1 = "0.10"
+sha2 = "0.10.9"
+smallvec = { version = "1", features = ["const_new"] }
+symphonia = { version = "0.5", default-features = false, features = ["ogg", "vorbis"] }
+unicode-bidi = "0.3.18"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+wgpu = { version = "30.0.1", default-features = false, features = ["std", "parking_lot", "vulkan", "metal", "wgsl", "naga-ir"] }
+winit = "0.30.13"
+zip = { version = "9.1.3", default-features = false, features = ["deflate"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+wgpu = { version = "30.0.1", default-features = false, features = ["dx12"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+wgpu = { version = "30.0.1", default-features = false, features = ["gles"] }
+
+[features]
+# Sound output: ferrite-client's `audio` feature.
+audio = ["dep:cpal"]
+# Helpers ferrite-client's tests build their fixtures with.
+test-support = []
+# ferrite-client's `ferrite-extras`: asking the device for hardware ray tracing on request
+# (`gfx/ray_query.rs`, `FERRITE_RAY_TRACING=1`). Without it the device is requested as without
+# the variable.
+ferrite-extras = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# Tests: a TrueType font to load, and the design system the menus' motion curves match.
+ferrite-theme = { path = "../ferrite-theme" }
+ferrite-items = { path = "../ferrite-items", features = ["test-support"] }
+naga = { version = "30.0.1", features = ["wgsl-in", "hlsl-out", "glsl-out", "msl-out", "spv-out"] }

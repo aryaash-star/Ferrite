@@ -1,0 +1,16 @@
+[package]
+name = "ferrite-command"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Commands (Brigadier): the vanilla command tree, argument types, selectors, parsing, suggestions and the network form of the tree"
+
+[dependencies]
+ferrite-client-core = { path = "../ferrite-client-core" }
+ferrite-core = { path = "../ferrite-core" }
+ferrite-protocol = { path = "../ferrite-protocol" }
+ferrite-world = { path = "../ferrite-world" }
+
+[lints]
+workspace = true

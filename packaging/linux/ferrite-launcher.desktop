@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ferrite
+GenericName=Game launcher
+Comment=Install, prepare and play Ferrite, Minecraft: Java Edition 26.3 rewritten in Rust
+Exec=ferrite-launcher
+Icon=ferrite
+Terminal=false
+Categories=Game;
+StartupWMClass=ferrite-launcher

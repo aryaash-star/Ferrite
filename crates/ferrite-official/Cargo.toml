@@ -1,0 +1,27 @@
+[package]
+name = "ferrite-official"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The official game executable: the platform's game with Ferrite's own in-game parts plugged in (docs/layers.md)"
+
+[[bin]]
+name = "ferrite-official"
+path = "src/main.rs"
+
+[dependencies]
+ferrite-game = { path = "../ferrite-game" }
+ferrite-platform = { path = "../ferrite-platform" }
+ferrite-heartbeat = { path = "../ferrite-heartbeat" }
+ferrite-friends = { path = "../ferrite-friends", features = ["game"] }
+ferrite-official-servers = { path = "../ferrite-official-servers" }
+ferrite-discord = { path = "../ferrite-discord" }
+log = "0.4"
+
+[build-dependencies]
+# The build script runs on the host, but embeds resources based on the target OS.
+winresource = "0.1"
+
+[lints]
+workspace = true

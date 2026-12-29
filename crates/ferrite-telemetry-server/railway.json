@@ -1,0 +1,26 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "crates/ferrite-telemetry-server/Dockerfile",
+    "watchPatterns": [
+      "/crates/ferrite-telemetry/**",
+      "/crates/ferrite-addresses/**",
+      "/crates/ferrite-core/**",
+      "/crates/ferrite-hooks/**",
+      "/crates/ferrite-platform/**",
+      "/crates/ferrite-system/**",
+      "/crates/ferrite-telemetry-server/**",
+      "/Cargo.toml"
+    ]
+  },
+  "deploy": {
+    "healthcheckPath": "/healthz",
+    "healthcheckTimeout": 60,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5,
+    "multiRegionConfig": {
+      "europe-west4-drams3a": { "numReplicas": 1 }
+    }
+  }
+}

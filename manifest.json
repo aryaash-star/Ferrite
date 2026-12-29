@@ -1,0 +1,14 @@
+{
+  "launcher": {
+    "url": "https://ferritecloudmc.blob.core.windows.net/ferrite/ferritelauncher.exe",
+    "sha256": "a264ea51ee63665cfd8d36c897a5f545655d6e508317f2fba303a1269c035506"
+  },
+  "client": {
+    "url": "https://ferritecloudmc.blob.core.windows.net/ferrite/ferrite-client.exe",
+    "sha256": "f4a66f61650107039b0ae7d238b6962baccb8faf3ba1282438a4fada62682c49"
+  },
+  "prepare": {
+    "url": "https://ferritecloudmc.blob.core.windows.net/ferrite/ferrite-prepare.exe",
+    "sha256": "bc9d9fefec235aa9f869c22f682b5818a0782283565f6268994392b2776e3a80"
+  }
+}

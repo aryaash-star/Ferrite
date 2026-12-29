@@ -1,0 +1,15 @@
+//! Gameplay and startup, above the reusable client library.
+// No `#![recursion_limit]` or other inner attribute ferrite-mixins doesn't know here: the
+// launcher's ferrite-mixins then rejects every native mod targeting this crate (#8169).
+#![forbid(unsafe_code)]
+extern crate self as ferrite_client;
+pub use ferrite_client_lib::*;
+pub mod entry;
+pub mod game;
+mod ferrite_look;
+pub mod mod_api;
+
+#[cfg(test)]
+mod brewing_speed_load_tests;
+#[cfg(test)]
+mod living_death_tests;
